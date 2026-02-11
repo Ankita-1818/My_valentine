@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Kaluaaa ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #ffb703; --deep-red: #800000; --pink: #ff4d6d; --luxury-black: #0a0a0a; }
+        body, html { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; overflow: hidden; background: #000; color: white; }
+        
+        .page { width: 100vw; height: 100vh; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: absolute; transition: 0.8s ease-in-out; }
+        .active { display: flex; }
+
+        /* --- LUXURY PAGE 1 --- */
+        #page1 { background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); }
+        .lock-card { 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(15px);
+            padding: 50px 30px; 
+            border-radius: 40px; 
+            border: 1px solid rgba(255, 183, 3, 0.3); 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            position: relative;
+            width: 80%;
+            max-width: 350px;
+            z-index: 1;
+        }
+        .lock-card::after {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, transparent, var(--gold), transparent, var(--gold), transparent);
+            background-size: 400%; z-index: -1; border-radius: 40px; animation: luxuryGlow 12s linear infinite; filter: blur(5px); opacity: 0.4;
+        }
+        @keyframes luxuryGlow { 0% { background-position: 0% 0%; } 100% { background-position: 400% 0%; } }
+        .lock-icon { font-size: 65px; margin-bottom: 20px; filter: drop-shadow(0 0 15px var(--gold)); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.8; } }
+
+        input[type="password"] { 
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255, 183, 3, 0.4); 
+            border-radius: 12px; padding: 12px; color: var(--gold); font-size: 20px; letter-spacing: 4px;
+            text-align: center; outline: none; margin: 25px 0; width: 85%; 
+        }
+        .unlock-btn { 
+            background: linear-gradient(135deg, #ffb703, #e8a500); color: black; padding: 15px 40px; 
+            border-radius: 50px; font-weight: bold; cursor: pointer; border: none; text-transform: uppercase;
+        }
+
+        /* --- UTILS --- */
+        .rotating-box { width: 220px; height: 220px; border: 4px dashed var(--pink); animation: spin 10s infinite linear; border-radius: 40px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); }
+        .static-text { animation: reverse-spin 10s infinite linear; font-family: 'Dancing Script', cursive; font-size: 24px; color: var(--pink); }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes reverse-spin { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        @keyframes up { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100vh) scale(2); opacity: 0; } }
+
+        .hidden { display: none; }
+        .btn-next { background: var(--pink); color: white; border: none; padding: 12px 30px; border-radius: 25px; margin-top: 20px; cursor: pointer; font-weight: 600; }
+        
+        /* Video Grid Styling */
+        #videoGrid video { width: 250px; border-radius: 15px; box-shadow: 0 0 15px var(--pink); flex-shrink: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page active">
+        <div class="lock-card" id="lockUI">
+            <div class="lock-icon">🔒</div>
+            <h2 style="font-family: 'Dancing Script'; font-size: 32px; color: var(--gold); margin: 0;">Strictly for My BF</h2>
+            <input type="password" id="passInput" placeholder="PASSWORD">
+            <br>
+            <button class="unlock-btn" onclick="checkPass()">Unlock My Heart</button>
+            <p id="err" style="color: #ff4d6d; margin-top: 15px; font-size: 14px;"></p>
+        </div>
+        <div id="lockoutUI" class="hidden">
+            <h2 style="color:red; font-size: 40px;">Locked! 😤</h2>
+            <p>Wait for <span id="timer">120</span> seconds...</p>
+        </div>
+    </div>
+
+    <div id="page2" class="page" style="background:#1a0000;">
+        <div class="rotating-box"><div class="static-text">there's a surprise for u</div></div>
+        <div style="margin-top:30px;">
+            <button class="btn-next" onclick="goTo(4)">YES</button>
+            <button class="btn-next" style="background:grey;" onclick="goTo(3)">NO</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <img src="Nakhre.jpg" style="width:280px; border-radius:20px;">
+        <h3>Itne nakhre? Chup-chap wapas jao! 😤</h3>
+        <button class="btn-next" onclick="goTo(2)">Galti ho gayi, Back</button>
+    </div>
+
+    <div id="page4" class="page" style="background:#4a0000;">
+        <div class="rotating-box"><div class="static-text">Happy Valentine's Day My Love</div></div>
+        <button class="btn-next" onclick="goTo(6)">Click to see surprise</button>
+    </div>
+
+    <div id="page6" class="page" style="background:black;">
+        <h1 style="font-family:'Dancing Script'; font-size:50px; color:var(--pink);">Happy Valentine's Day</h1>
+        <div id="fireworks-container"></div>
+        <button class="btn-next" onclick="goTo(7)">Celebrate Our Love</button>
+    </div>
+
+      <div id="page7" class="page" style="background:#2b0000;">
+        <div class="lock-card" style="max-width: 450px; padding: 20px;">
+            <video id="v7" controls style="width: 100%; height: auto; max-height: 450px; object-fit: contain; background: #000; border-radius: 15px; box-shadow: 0 0 20px var(--pink);">
+                <source src="Teri.mp4" type="video/mp4">
+            </video>
+            <p style="margin-top:15px; font-style:italic;">"Tumhare liye best gift toh main hi hoon!"</p>
+            <button class="btn-next" onclick="goTo(10)">Next Chapter</button>
+        </div>
+    </div>
+
+
+    <div id="page10" class="page">
+        <h2>Our Small Moments ❤️</h2>
+        <div id="videoGrid" style="display:flex; overflow-x:auto; width:95%; gap:15px; padding: 20px;">
+            <video muted loop autoplay><source src="Ad.mp4"></video>
+            <video muted loop autoplay><source src="AF.mp4"></video>
+            <video muted loop autoplay><source src="Ed.mp4"></video>
+            <video muted loop autoplay><source src="AE.mp4"></video>
+            <video muted loop autoplay><source src=Fd.mp4></video>
+            <video muted loop autoplay><source src="Bd.mp4"></video>
+            <video muted loop autoplay><source src="1.mp4"></video>
+            <video muted loop autoplay><source src="Punishment.mp4"></video>
+            <video muted loop autoplay><source src="AG.mp4"></video>
+            <video muted loop autoplay><source src="Cd.mp4"></video>
+            <video muted loop autoplay><source src="AH.mp4"></video>
+        </div>
+        <button class="btn-next" onclick="goTo(15)">Continue...</button>
+    </div>
+
+    <div id="page15" class="page">
+        <h3>Scratch for a Memory 🔍</h3>
+        <div style="position:relative; width:300px; height:200px;">
+            <img src="X.jpg" style="width:300px; height:200px; border-radius:15px; object-fit: cover;">
+            <canvas id="scratch" width="300" height="200" style="position:absolute; top:0; left:0; border-radius:15px;"></canvas>
+        </div>
+        <button class="btn-next" onclick="goTo(24)">Next</button>
+    </div>
+
+    <div id="page24" class="page" style="background:white; color:black;">
+        <div style="position:relative; width:350px; height:250px; background:#fff; border-radius:15px; overflow:hidden;">
+            <div class="secret-msg-layer" style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; box-sizing:border-box;">
+                <h3 style="margin:0; color:#800000; font-family:'Dancing Script';">Mera Secret Message:</h3>
+                <p style="font-size:16px; color:#333; margin-top:10px;">"Thinking of my past i'd love to live in present with you " you are so lucky to have me as your valentine bhagwaan hr kisi pr mehrbaan nhi hota hai toh tm khudko sbse luckiest person manna shuru kr do.</p>
+            </div>
+            <canvas id="ink-canvas" width="350" height="250" style="position:absolute; top:0; left:0; cursor:crosshair;"></canvas>
+        </div>
+        <p style="color:grey; font-size:12px; margin-top: 15px;">Rub the screen to read...</p>
+        <button class="btn-next" onclick="goTo(25)">Final Page</button>
+    </div>
+
+    <div id="page25" class="page">
+        <video id="vFinal" loop autoplay muted style="width:100vw; height:100vh; object-fit:cover; position:absolute; z-index:-1;">
+            <source src="Loop.mp4" type="video/mp4">
+        </video>
+            <h2 style="font-family:'Dancing Script'; font-size:30px;">"end of a topic in our chapter"</h2>
+            <p style="font-size:20px; color:var(--gold);">but this chapter will last forever!!!! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        let tries = 0;
+        function checkPass() {
+            let p = document.getElementById('passInput').value.toLowerCase();
+            if(p === "kaluaaa") goTo(2);
+            else {
+                tries++;
+                if(tries >= 3) startLockout();
+                else document.getElementById('err').innerText = "Wrong! " + (3-tries) + " tries left.";
+            }
+        }
+
+        function startLockout() {
+            document.getElementById('lockUI').classList.add('hidden');
+            document.getElementById('lockoutUI').classList.remove('hidden');
+            let sec = 120;
+            let timer = setInterval(() => {
+                sec--; document.getElementById('timer').innerText = sec;
+                if(sec <= 0) { clearInterval(timer); tries = 0; document.getElementById('lockUI').classList.remove('hidden'); document.getElementById('lockoutUI').classList.add('hidden'); }
+            }, 1000);
+        }
+
+        function goTo(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + n).classList.add('active');
+            if(n === 6) startFire();
+            if(n === 15) setTimeout(initScratch, 100);
+            if(n === 24) setTimeout(initInk, 100);
+        }
+
+        function startFire() {
+            setInterval(() => {
+                if(!document.getElementById('page6').classList.contains('active')) return;
+                let f = document.createElement('div');
+                f.style.cssText = `position:absolute; left:${Math.random()*90}vw; bottom:0; color:#ff4d6d; font-size:30px; animation: up 2s forwards; z-index:100;`;
+                f.innerHTML = "❤️"; document.getElementById('page6').appendChild(f);
+                setTimeout(() => f.remove(), 2000);
+            }, 300);
+        }
+
+        function initScratch() {
+            let c = document.getElementById('scratch'), ctx = c.getContext('2d');
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = '#888'; ctx.fillRect(0,0,300,200);
+            ctx.globalCompositeOperation = 'destination-out';
+            const scratchMove = (e) => {
+                const rect = c.getBoundingClientRect();
+                const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+                const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+                ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI*2); ctx.fill();
+            };
+            c.onmousemove = (e) => { if(e.buttons==1) scratchMove(e); };
+            c.ontouchmove = (e) => { e.preventDefault(); scratchMove(e); };
+        }
+
+        function initInk() {
+            let c = document.getElementById('ink-canvas'), ctx = c.getContext('2d');
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = '#ddd'; // Silver/Grey cover
+            ctx.fillRect(0,0,350,250);
+            ctx.globalCompositeOperation = 'destination-out';
+            const reveal = (e) => {
+                const rect = c.getBoundingClientRect();
+                const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+                const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+                ctx.beginPath(); ctx.arc(x, y, 25, 0, Math.PI*2); ctx.fill();
+            };
+            c.onmousemove = (e) => { if(e.buttons==1) reveal(e); };
+            c.ontouchmove = (e) => { e.preventDefault(); reveal(e); };
+        }
+    </script>
+</body>
+</html>
